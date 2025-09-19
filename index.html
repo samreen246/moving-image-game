@@ -44,6 +44,22 @@
       margin-top: 15px;
       display: none;
     }
+
+    #restart-btn {
+      margin-top: 15px;
+      padding: 10px 20px;
+      font-size: 1rem;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      display: none;
+    }
+
+    #restart-btn:hover {
+      background: #45a049;
+    }
   </style>
 </head>
 <body>
@@ -56,7 +72,10 @@
     <img id="target" src="https://upload.wikimedia.org/wikipedia/commons/4/47/PNG_transparency_demonstration_1.png" alt="target">
   </div>
 
-  <div id="game-over">Game Over! 🎉 Final Score: <span id="final-score"></span></div>
+  <div id="game-over">
+    Game Over! 🎉 Final Score: <span id="final-score"></span>
+  </div>
+  <button id="restart-btn">🔄 Restart Game</button>
 
   <script>
     const target = document.getElementById("target");
@@ -65,6 +84,7 @@
     const timeDisplay = document.getElementById("time");
     const gameOver = document.getElementById("game-over");
     const finalScore = document.getElementById("final-score");
+    const restartBtn = document.getElementById("restart-btn");
 
     let score = 0;
     let timeLeft = 300; // 5 minutes in seconds
@@ -90,23 +110,43 @@
 
     // Timer countdown
     function startGame() {
-      moveInterval = setInterval(moveTarget, 1000);
+      score = 0;
+      timeLeft = 300;
+      scoreDisplay.textContent = score;
+      timeDisplay.textContent = timeLeft;
+      target.style.display = "block";
+      gameOver.style.display = "none";
+      restartBtn.style.display = "none";
+
+      moveInterval = setInterval(moveTarget, 2000);
       gameInterval = setInterval(() => {
         timeLeft--;
         timeDisplay.textContent = timeLeft;
 
         if (timeLeft <= 0) {
-          clearInterval(gameInterval);
-          clearInterval(moveInterval);
-          target.style.display = "none";
-          finalScore.textContent = score;
-          gameOver.style.display = "block";
+          endGame();
         }
       }, 1000);
     }
+
+    // End game
+    function endGame() {
+      clearInterval(gameInterval);
+      clearInterval(moveInterval);
+      target.style.display = "none";
+      finalScore.textContent = score;
+      gameOver.style.display = "block";
+      restartBtn.style.display = "inline-block";
+    }
+
+    // Restart game on button click
+    restartBtn.addEventListener("click", () => {
+      startGame();
+    });
 
     // Start the game when page loads
     startGame();
   </script>
 </body>
 </html>
+
