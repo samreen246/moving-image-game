@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Click the Moving Image Game</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: #f3f4f6;
+      font-family: Arial, sans-serif;
+    }
+
+    #game-container {
+      width: 80%;
+      height: 70%;
+      border: 3px solid #333;
+      position: relative;
+      overflow: hidden;
+      background: white;
+    }
+
+    #target {
+      width: 80px;
+      height: 80px;
+      position: absolute;
+      cursor: pointer;
+      transition: top 0.3s, left 0.3s;
+    }
+
+    #scoreboard {
+      margin: 20px;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    #game-over {
+      font-size: 1.5rem;
+      color: red;
+      margin-top: 15px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="scoreboard">
+    ⏱ Time: <span id="time">300</span>s | 🎯 Score: <span id="score">0</span>
+  </div>
+
+  <div id="game-container">
+    <img id="target" src="https://upload.wikimedia.org/wikipedia/commons/4/47/PNG_transparency_demonstration_1.png" alt="target">
+  </div>
+
+  <div id="game-over">Game Over! 🎉 Final Score: <span id="final-score"></span></div>
+
+  <script>
+    const target = document.getElementById("target");
+    const gameContainer = document.getElementById("game-container");
+    const scoreDisplay = document.getElementById("score");
+    const timeDisplay = document.getElementById("time");
+    const gameOver = document.getElementById("game-over");
+    const finalScore = document.getElementById("final-score");
+
+    let score = 0;
+    let timeLeft = 300; // 5 minutes in seconds
+    let gameInterval, moveInterval;
+
+    // Function to move target randomly
+    function moveTarget() {
+      const maxX = gameContainer.clientWidth - target.clientWidth;
+      const maxY = gameContainer.clientHeight - target.clientHeight;
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+
+      target.style.left = randomX + "px";
+      target.style.top = randomY + "px";
+    }
+
+    // Increase score on click
+    target.addEventListener("click", () => {
+      score++;
+      scoreDisplay.textContent = score;
+      moveTarget();
+    });
+
+    // Timer countdown
+    function startGame() {
+      moveInterval = setInterval(moveTarget, 1000);
+      gameInterval = setInterval(() => {
+        timeLeft--;
+        timeDisplay.textContent = timeLeft;
+
+        if (timeLeft <= 0) {
+          clearInterval(gameInterval);
+          clearInterval(moveInterval);
+          target.style.display = "none";
+          finalScore.textContent = score;
+          gameOver.style.display = "block";
+        }
+      }, 1000);
+    }
+
+    // Start the game when page loads
+    startGame();
+  </script>
+</body>
+</html>
